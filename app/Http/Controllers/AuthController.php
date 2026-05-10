@@ -14,7 +14,7 @@ class AuthController extends Controller
             'name'     => 'required',
             'email'    => 'required|email|unique:users',
             'password' => 'required|min:6',
-            'role'     => 'nullable|in:buyer,seller',
+            'role'     => 'nullable|in:buyer,seller,admin',
         ]);
 
         $user = User::create([
@@ -48,6 +48,11 @@ class AuthController extends Controller
 
     public function me()
     {
-        return response()->json(auth('api')->user());
+        return response()->json(['user' => auth('api')->user()]);
+    }
+
+    public function verify()
+    {
+        return response()->json(['user' => auth('api')->user()]);
     }
 }
